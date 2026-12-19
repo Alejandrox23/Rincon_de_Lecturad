@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesoros de La Laguna Encantada de Punzara</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@700;900&display=swap');
+
+  :root {
+    --celeste: #38bdf8;
+    --azul: #0284c7;
+    --azul-oscuro: #0369a1;
+    --amarillo: #facc15;
+    --verde: #4ade80;
+    --blanco: #ffffff;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(135deg, #bae6fd 0%, #e0f2fe 50%, #fef9c3 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px;
+    color: #0f172a;
+    overflow-x: hidden;
+  }
+
+  .cabecera {
+    text-align: center;
+    margin-bottom: 12px;
+    max-width: 650px;
+  }
+
+  .cabecera h1 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.45rem, 4vw, 2.15rem);
+    color: var(--azul-oscuro);
+    text-shadow: 2px 2px 0px #ffffff;
+    margin-bottom: 4px;
+  }
+
+  .cabecera p {
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+    color: #334155;
+  }
+
+  .panel-estado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--blanco);
+    padding: 9px 18px;
+    border-radius: 30px;
+    box-shadow: 0 6px 15px rgba(2, 132, 199, 0.15);
+    margin-bottom: 14px;
+    border: 3px solid var(--celeste);
+  }
+
+  .dato-item {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-sonido {
+    background: var(--amarillo);
+    border: none;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #422006;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #ca8a04;
+    transition: transform 0.1s;
+  }
+
+  .btn-sonido:active {
+    transform: translateY(3px);
+    box-shadow: none;
+  }
+
+  /* Arena de la Laguna */
+  .arena-laguna {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    height: 390px;
+    background: linear-gradient(180deg, #1e3a8a 0%, #0284c7 45%, #38bdf8 78%, #0369a1 100%);
+    border-radius: 28px;
+    border: 5px solid var(--blanco);
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.25);
+    overflow: hidden;
+    touch-action: none;
+    cursor: ew-resize;
+  }
+
+  @media (max-width: 480px) {
+    .arena-laguna {
+      height: 350px;
+    }
+  }
+
+  .arena-laguna.sacudir {
+    animation: sacudir 0.35s ease;
+  }
+
+  @keyframes sacudir {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-5px); }
+  }
+
+  /* Decoración de cielo nocturno mágico y ondas de agua */
+  .decoracion-cielo {
+    position: absolute;
+    top: 10px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.5rem;
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  .olas-agua {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 68px;
+    background: linear-gradient(180deg, rgba(14, 165, 233, 0.75), #075985);
+    border-top: 3px dashed rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+  }
+
+  /* Canoa del jugador */
+  .jugador {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 86px;
+    height: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    pointer-events: none;
+    transition: left 0.05s linear;
+  }
+
+  .jugador-icono {
+    font-size: 3.1rem;
+    line-height: 1;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+  }
+
+  .jugador-base {
+    background: var(--amarillo);
+    color: #422006;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 10px;
+    margin-top: -4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  }
+
+  /* Objetos que caen */
+  .objeto-cae {
+    position: absolute;
+    top: -50px;
+    font-size: 2.4rem;
+    line-height: 1;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 4;
+    filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.25));
+  }
+
+  .puntos-flotantes {
+    position: absolute;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.25rem;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 10;
+    animation: subirDesvanecer 0.7s ease-out forwards;
+  }
+
+  @keyframes subirDesvanecer {
+    0% { transform: translate(-50%, 0) scale(0.8); opacity: 1; }
+    100% { transform: translate(-50%, -42px) scale(1.2); opacity: 0; }
+  }
+
+  /* Controles táctiles opcionales */
+  .controles-movil {
+    display: flex;
+    gap: 20px;
+    margin-top: 14px;
+  }
+
+  .btn-mover {
+    background: var(--blanco);
+    border: 3px solid var(--celeste);
+    color: var(--azul-oscuro);
+    font-size: 1.6rem;
+    width: 78px;
+    height: 52px;
+    border-radius: 22px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 rgba(2, 132, 199, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-mover:active {
+    transform: translateY(4px);
+    box-shadow: none;
+    background: #e0f2fe;
+  }
+
+  /* Modal de Victoria */
+  .modal-victoria {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.7);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-victoria.activo {
+    display: flex;
+  }
+
+  .caja-victoria {
+    background: var(--blanco);
+    border-radius: 30px;
+    padding: 35px 25px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    border: 5px solid var(--amarillo);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    animation: saltar 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes saltar {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .trofeo {
+    font-size: 4.5rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .caja-victoria h2 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.9rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 8px;
+  }
+
+  .estrellas-finales {
+    font-size: 2.5rem;
+    margin: 10px 0;
+  }
+
+  .caja-victoria p {
+    font-size: 1.08rem;
+    color: #475569;
+    margin-bottom: 22px;
+  }
+
+  .btn-jugar-otra {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 14px 30px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #15803d;
+    transition: transform 0.1s;
+  }
+
+  .btn-jugar-otra:active {
+    transform: translateY(4px);
+    box-shadow: none;
+  }
+
+  .confeti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    z-index: 101;
+    pointer-events: none;
+    animation: caer linear forwards;
+  }
+
+  @keyframes caer {
+    to { transform: translateY(105vh) rotate(720deg); }
+  }
+</style>
+</head>
+<body>
+
+  <div class="cabecera">
+    <h1>💎 La Laguna Encantada de Punzara 🛶</h1>
+    <p>¡Mueve la canoa para atrapar 12 tesoros mágicos y esquiva los rayos!</p>
+  </div>
+
+  <div class="panel-estado">
+    <div class="dato-item">💎 Tesoros: <span id="tesoros">0</span> / 12</div>
+    <div class="dato-item">🏅 Puntos: <span id="puntos">0</span></div>
+    <button class="btn-sonido" id="btn-sonido" onclick="alternarSonido()">🔊 Sonido: SÍ</button>
+  </div>
+
+  <div class="arena-laguna" id="arena">
+    <div class="decoracion-cielo">
+      <span>🌙✨</span>
+      <span>☁️</span>
+      <span>✨🌟</span>
+    </div>
+
+    <div class="olas-agua"></div>
+
+    <div class="jugador" id="jugador">
+      <div class="jugador-icono">🛶</div>
+      <div class="jugador-base">Canoa</div>
+    </div>
+  </div>
+
+  <div class="controles-movil">
+    <button class="btn-mover" aria-label="Mover izquierda" onpointerdown="moverPaso(-48)">⬅️</button>
+    <button class="btn-mover" aria-label="Mover derecha" onpointerdown="moverPaso(48)">➡️</button>
+  </div>
+
+  <div class="modal-victoria" id="modal-victoria">
+    <div class="caja-victoria">
+      <span class="trofeo">🏆</span>
+      <h2>¡Tesoros Rescatados!</h2>
+      <div class="estrellas-finales">⭐⭐⭐</div>
+      <p id="mensaje-final">Atrapaste todos los tesoros de La Laguna Encantada de Punzara.</p>
+      <button class="btn-jugar-otra" onclick="iniciarJuego()">🔄 Jugar otra vez</button>
+    </div>
+  </div>
+
+<script>
+const tesorosLista = ['💎', '👑', '🔮', '🪷', '🌟', '🪙'];
+const rayosLista = ['⚡', '⛈️'];
+
+const META_TESOROS = 12;
+let tesorosAtrapados = 0;
+let puntos = 0;
+let jugadorX = 320;
+let juegoActivo = false;
+let sonidoActivo = true;
+let objetos = [];
+let animacionId = null;
+let intervaloGenerador = null;
+
+const arena = document.getElementById('arena');
+const jugador = document.getElementById('jugador');
+
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function tocarNota(frecuencia, duracion, tipo = 'sine') {
+  if (!sonidoActivo) return;
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = tipo;
+  osc.frequency.setValueAtTime(frecuencia, audioCtx.currentTime);
+  gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duracion);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + duracion);
+}
+
+function alternarSonido() {
+  sonidoActivo = !sonidoActivo;
+  document.getElementById('btn-sonido').textContent = sonidoActivo ? '🔊 Sonido: SÍ' : '🔇 Sonido: NO';
+}
+
+function posicionarJugador(x) {
+  const anchoArena = arena.clientWidth;
+  const margen = 44;
+  jugadorX = Math.max(margen, Math.min(anchoArena - margen, x));
+  jugador.style.left = jugadorX + 'px';
+}
+
+function moverPaso(delta) {
+  if (!juegoActivo) return;
+  posicionarJugador(jugadorX + delta);
+}
+
+// Control con ratón y pantalla táctil
+arena.addEventListener('pointermove', (e) => {
+  if (!juegoActivo) return;
+  const rect = arena.getBoundingClientRect();
+  posicionarJugador(e.clientX - rect.left);
+});
+
+arena.addEventListener('pointerdown', (e) => {
+  if (!juegoActivo) return;
+  const rect = arena.getBoundingClientRect();
+  posicionarJugador(e.clientX - rect.left);
+});
+
+// Control con teclado
+document.addEventListener('keydown', (e) => {
+  if (!juegoActivo) return;
+  if (e.key === 'ArrowLeft') moverPaso(-36);
+  if (e.key === 'ArrowRight') moverPaso(36);
+});
+
+function mostrarFlotante(x, y, texto, color) {
+  const tag = document.createElement('div');
+  tag.className = 'puntos-flotantes';
+  tag.textContent = texto;
+  tag.style.left = x + 'px';
+  tag.style.top = y + 'px';
+  tag.style.color = color;
+  arena.appendChild(tag);
+  setTimeout(() => tag.remove(), 700);
+}
+
+function crearObjeto() {
+  if (!juegoActivo) return;
+  const anchoArena = arena.clientWidth;
+  const esTesoro = Math.random() < 0.72;
+  const icono = esTesoro
+    ? tesorosLista[Math.floor(Math.random() * tesorosLista.length)]
+    : rayosLista[Math.floor(Math.random() * rayosLista.length)];
+
+  const el = document.createElement('div');
+  el.className = 'objeto-cae';
+  el.textContent = icono;
+
+  const x = 35 + Math.random() * (anchoArena - 70);
+  el.style.left = x + 'px';
+  arena.appendChild(el);
+
+  objetos.push({
+    el,
+    x,
+    y: -30,
+    velocidad: 2.3 + Math.random() * 1.4,
+    esTesoro
+  });
+}
+
+function actualizarJuego() {
+  if (!juegoActivo) return;
+  const altoArena = arena.clientHeight;
+  const zonaCapturaY = altoArena - 78;
+
+  for (let i = objetos.length - 1; i >= 0; i--) {
+    const obj = objetos[i];
+    obj.y += obj.velocidad;
+    obj.el.style.top = obj.y + 'px';
+
+    // Comprobar colisión con la canoa
+    const distX = Math.abs(obj.x - jugadorX);
+    if (obj.y >= zonaCapturaY && obj.y <= altoArena - 18 && distX < 48) {
+      if (obj.esTesoro) {
+        tesorosAtrapados++;
+        puntos += 15;
+        tocarNota(659.25, 0.12, 'triangle');
+        setTimeout(() => tocarNota(987.77, 0.2, 'triangle'), 90);
+        mostrarFlotante(obj.x, zonaCapturaY - 10, '+15 💎', '#fef08a');
+      } else {
+        puntos = Math.max(0, puntos - 5);
+        tocarNota(180, 0.25, 'sawtooth');
+        mostrarFlotante(obj.x, zonaCapturaY - 10, '-5 ⚡', '#fecaca');
+        arena.classList.remove('sacudir');
+        void arena.offsetWidth;
+        arena.classList.add('sacudir');
+      }
+
+      obj.el.remove();
+      objetos.splice(i, 1);
+      actualizarMarcador();
+
+      if (tesorosAtrapados >= META_TESOROS) {
+        finalizarJuego();
+        return;
+      }
+      continue;
+    }
+
+    // Eliminar si cae al fondo del agua
+    if (obj.y > altoArena + 20) {
+      obj.el.remove();
+      objetos.splice(i, 1);
+    }
+  }
+
+  animacionId = requestAnimationFrame(actualizarJuego);
+}
+
+function actualizarMarcador() {
+  document.getElementById('tesoros').textContent = tesorosAtrapados;
+  document.getElementById('puntos').textContent = puntos;
+}
+
+function iniciarJuego() {
+  cancelAnimationFrame(animacionId);
+  clearInterval(intervaloGenerador);
+  objetos.forEach(o => o.el.remove());
+  objetos = [];
+
+  document.getElementById('modal-victoria').classList.remove('activo');
+  tesorosAtrapados = 0;
+  puntos = 0;
+  juegoActivo = true;
+  actualizarMarcador();
+  posicionarJugador(arena.clientWidth / 2);
+
+  crearObjeto();
+  intervaloGenerador = setInterval(crearObjeto, 950);
+  animacionId = requestAnimationFrame(actualizarJuego);
+}
+
+function lanzarConfeti() {
+  const colores = ['#38bdf8', '#facc15', '#4ade80', '#f472b6', '#fb923c'];
+  for (let i = 0; i < 45; i++) {
+    const c = document.createElement('div');
+    c.className = 'confeti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+    c.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3500);
+  }
+}
+
+function finalizarJuego() {
+  juegoActivo = false;
+  cancelAnimationFrame(animacionId);
+  clearInterval(intervaloGenerador);
+  objetos.forEach(o => o.el.remove());
+  objetos = [];
+
+  const puntosTotales = Math.max(100, puntos);
+  document.getElementById('puntos').textContent = puntosTotales;
+  document.getElementById('mensaje-final').textContent =
+    `¡Maravilloso! Reuniste los ${META_TESOROS} tesoros encantados y ganaste ${puntosTotales} puntos.`;
+
+  if (window.parent) {
+    window.parent.postMessage({
+      tipo: 'puntos',
+      juego: 'juego2',
+      puntos: puntosTotales
+    }, '*');
+  }
+
+  setTimeout(() => {
+    tocarNota(523.25, 0.15);
+    setTimeout(() => tocarNota(659.25, 0.15), 150);
+    setTimeout(() => tocarNota(783.99, 0.15), 300);
+    setTimeout(() => tocarNota(1046.50, 0.4), 450);
+    lanzarConfeti();
+    document.getElementById('modal-victoria').classList.add('activo');
+  }, 300);
+}
+
+iniciarJuego();
+</script>
+</body>
+</html>

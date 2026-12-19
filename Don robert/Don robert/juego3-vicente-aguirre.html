@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forma las Palabras - Vicente Agustín Aguirre Ruiz</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@700;900&display=swap');
+
+  :root {
+    --celeste: #38bdf8;
+    --azul: #0284c7;
+    --azul-oscuro: #0369a1;
+    --amarillo: #facc15;
+    --verde: #22c55e;
+    --blanco: #ffffff;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Fredoka', sans-serif;
+    background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 60%, #fef9c3 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 14px;
+    color: #0f172a;
+  }
+
+  .cabecera {
+    text-align: center;
+    margin-bottom: 14px;
+    max-width: 600px;
+  }
+
+  .cabecera h1 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.45rem, 4vw, 2.1rem);
+    color: var(--azul-oscuro);
+    margin-bottom: 4px;
+  }
+
+  .cabecera p {
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+    color: #334155;
+  }
+
+  .panel-estado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--blanco);
+    padding: 9px 18px;
+    border-radius: 25px;
+    border: 3px solid var(--celeste);
+    margin-bottom: 18px;
+  }
+
+  .dato-item {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+  }
+
+  .btn-sonido {
+    background: var(--amarillo);
+    border: none;
+    border-radius: 18px;
+    padding: 6px 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #422006;
+    cursor: pointer;
+  }
+
+  /* Tarjeta principal del reto */
+  .tarjeta-reto {
+    background: var(--blanco);
+    border: 4px solid var(--celeste);
+    border-radius: 26px;
+    padding: 24px 18px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .icono-pista {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .texto-pista {
+    font-size: clamp(1.05rem, 3vw, 1.25rem);
+    font-weight: 700;
+    color: var(--azul-oscuro);
+    margin-bottom: 20px;
+  }
+
+  /* Casillas donde se forma la palabra */
+  .casillas-palabra {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  .casilla {
+    width: 54px;
+    height: 60px;
+    border-radius: 16px;
+    border: 3px dashed var(--celeste);
+    background: #f0f9ff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--azul-oscuro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.15s ease;
+  }
+
+  .casilla.llena {
+    border-style: solid;
+    border-color: var(--azul);
+    background: #e0f2fe;
+  }
+
+  .casilla.correcta {
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  .casilla.error {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  /* Botones de letras desordenadas */
+  .letras-disponibles {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .btn-letra {
+    width: 58px;
+    height: 62px;
+    border-radius: 18px;
+    border: none;
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    color: var(--blanco);
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.85rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--azul-oscuro);
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+
+  .btn-letra:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--azul-oscuro);
+  }
+
+  .btn-letra.usada {
+    opacity: 0.25;
+    pointer-events: none;
+    box-shadow: none;
+  }
+
+  .btn-limpiar {
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    color: #475569;
+    border-radius: 18px;
+    padding: 8px 18px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-limpiar:active {
+    background: #e2e8f0;
+  }
+
+  .mensaje-estado {
+    margin-top: 12px;
+    min-height: 24px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--azul-oscuro);
+  }
+
+  /* Modal de Victoria ligero */
+  .modal-victoria {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-victoria.activo {
+    display: flex;
+  }
+
+  .caja-victoria {
+    background: var(--blanco);
+    border-radius: 28px;
+    padding: 30px 22px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    border: 5px solid var(--amarillo);
+  }
+
+  .trofeo {
+    font-size: 4.2rem;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .caja-victoria h2 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.85rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 6px;
+  }
+
+  .estrellas-finales {
+    font-size: 2.3rem;
+    margin: 8px 0;
+  }
+
+  .caja-victoria p {
+    font-size: 1.05rem;
+    color: #475569;
+    margin-bottom: 20px;
+  }
+
+  .btn-jugar-otra {
+    background: var(--verde);
+    color: white;
+    border: none;
+    border-radius: 22px;
+    padding: 13px 28px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #15803d;
+  }
+
+  .btn-jugar-otra:active {
+    transform: translateY(3px);
+    box-shadow: none;
+  }
+</style>
+</head>
+<body>
+
+  <div class="cabecera">
+    <h1>✒️ Forma las Palabras de Vicente Agustín 📚</h1>
+    <p>Toca las letras en orden para descubrir cada palabra del cuento</p>
+  </div>
+
+  <div class="panel-estado">
+    <div class="dato-item">📖 Palabra: <span id="numero-reto">1</span> / 5</div>
+    <div class="dato-item">🏅 Puntos: <span id="puntos">0</span></div>
+    <button class="btn-sonido" id="btn-sonido" onclick="alternarSonido()">🔊 Sonido: SÍ</button>
+  </div>
+
+  <div class="tarjeta-reto">
+    <div class="icono-pista" id="icono-pista">🏛️</div>
+    <div class="texto-pista" id="texto-pista">Ciudad donde nació Vicente Agustín</div>
+
+    <div class="casillas-palabra" id="casillas-palabra"></div>
+    <div class="letras-disponibles" id="letras-disponibles"></div>
+
+    <button class="btn-limpiar" onclick="limpiarSeleccion()">↺ Borrar letras</button>
+    <div class="mensaje-estado" id="mensaje-estado"></div>
+  </div>
+
+  <div class="modal-victoria" id="modal-victoria">
+    <div class="caja-victoria">
+      <span class="trofeo">🏆</span>
+      <h2>¡Excelente lectura!</h2>
+      <div class="estrellas-finales">⭐⭐⭐</div>
+      <p id="mensaje-final">Descubriste todas las palabras de Vicente Agustín Aguirre Ruiz.</p>
+      <button class="btn-jugar-otra" onclick="iniciarJuego()">🔄 Jugar otra vez</button>
+    </div>
+  </div>
+
+<script>
+const retos = [
+  { palabra: 'LOJA', icono: '🏛️', pista: 'Ciudad donde nació Vicente Agustín' },
+  { palabra: 'LIBRO', icono: '📚', pista: 'Objeto donde leemos cuentos e historias' },
+  { palabra: 'PLUMA', icono: '✒️', pista: 'Se usaba antiguamente para escribir' },
+  { palabra: 'SABER', icono: '🎓', pista: 'Lo que aprendemos estudiando cada día' },
+  { palabra: 'HONOR', icono: '🏅', pista: 'Valor de quienes sirven con respeto a su tierra' }
+];
+
+let indiceReto = 0;
+let puntos = 0;
+let letrasMezcladas = [];
+let seleccionActual = [];
+let bloqueado = false;
+let sonidoActivo = true;
+let audioCtx = null;
+
+function tocarNota(frecuencia, duracion, tipo = 'sine') {
+  if (!sonidoActivo) return;
+  try {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = tipo;
+    osc.frequency.setValueAtTime(frecuencia, audioCtx.currentTime);
+    gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duracion);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duracion);
+  } catch (e) {}
+}
+
+function alternarSonido() {
+  sonidoActivo = !sonidoActivo;
+  document.getElementById('btn-sonido').textContent = sonidoActivo ? '🔊 Sonido: SÍ' : '🔇 Sonido: NO';
+}
+
+function mezclar(array) {
+  const copia = [...array];
+  do {
+    for (let i = copia.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+  } while (copia.join('') === array.join('') && array.length > 1);
+  return copia;
+}
+
+function iniciarJuego() {
+  indiceReto = 0;
+  puntos = 0;
+  bloqueado = false;
+  document.getElementById('modal-victoria').classList.remove('activo');
+  cargarReto();
+}
+
+function cargarReto() {
+  const actual = retos[indiceReto];
+  bloqueado = false;
+  seleccionActual = [];
+  letrasMezcladas = mezclar(actual.palabra.split(''));
+
+  document.getElementById('numero-reto').textContent = indiceReto + 1;
+  document.getElementById('puntos').textContent = puntos;
+  document.getElementById('icono-pista').textContent = actual.icono;
+  document.getElementById('texto-pista').textContent = actual.pista;
+  document.getElementById('mensaje-estado').textContent = '';
+
+  renderizarTablero();
+}
+
+function renderizarTablero(estado = '') {
+  const actual = retos[indiceReto];
+  const contCasillas = document.getElementById('casillas-palabra');
+  const contLetras = document.getElementById('letras-disponibles');
+
+  contCasillas.innerHTML = '';
+  for (let i = 0; i < actual.palabra.length; i++) {
+    const div = document.createElement('div');
+    div.className = 'casilla';
+    if (seleccionActual[i] !== undefined) {
+      div.textContent = letrasMezcladas[seleccionActual[i]];
+      div.classList.add('llena');
+      if (estado) div.classList.add(estado);
+      div.onclick = () => quitarDesde(i);
+    }
+    contCasillas.appendChild(div);
+  }
+
+  contLetras.innerHTML = '';
+  letrasMezcladas.forEach((letra, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-letra';
+    btn.textContent = letra;
+    if (seleccionActual.includes(idx)) {
+      btn.classList.add('usada');
+    }
+    btn.onclick = () => elegirLetra(idx);
+    contLetras.appendChild(btn);
+  });
+}
+
+function elegirLetra(idxBoton) {
+  if (bloqueado) return;
+  const actual = retos[indiceReto];
+  if (seleccionActual.length >= actual.palabra.length) return;
+
+  tocarNota(440 + seleccionActual.length * 55, 0.1);
+  seleccionActual.push(idxBoton);
+  renderizarTablero();
+
+  if (seleccionActual.length === actual.palabra.length) {
+    comprobarPalabra();
+  }
+}
+
+function quitarDesde(posCasilla) {
+  if (bloqueado) return;
+  tocarNota(330, 0.08);
+  seleccionActual.splice(posCasilla, 1);
+  renderizarTablero();
+}
+
+function limpiarSeleccion() {
+  if (bloqueado || seleccionActual.length === 0) return;
+  tocarNota(300, 0.08);
+  seleccionActual = [];
+  document.getElementById('mensaje-estado').textContent = '';
+  renderizarTablero();
+}
+
+function comprobarPalabra() {
+  bloqueado = true;
+  const actual = retos[indiceReto];
+  const formada = seleccionActual.map(i => letrasMezcladas[i]).join('');
+
+  if (formada === actual.palabra) {
+    puntos += 30;
+    document.getElementById('puntos').textContent = puntos;
+    document.getElementById('mensaje-estado').textContent = '🎉 ¡Muy bien! Palabra correcta';
+    renderizarTablero('correcta');
+    tocarNota(587.33, 0.14, 'triangle');
+    setTimeout(() => tocarNota(880, 0.22, 'triangle'), 120);
+
+    setTimeout(() => {
+      indiceReto++;
+      if (indiceReto < retos.length) {
+        cargarReto();
+      } else {
+        finalizarJuego();
+      }
+    }, 850);
+  } else {
+    document.getElementById('mensaje-estado').textContent = '😅 Intenta otro orden de letras';
+    renderizarTablero('error');
+    tocarNota(200, 0.22, 'sawtooth');
+
+    setTimeout(() => {
+      seleccionActual = [];
+      bloqueado = false;
+      renderizarTablero();
+    }, 750);
+  }
+}
+
+function finalizarJuego() {
+  document.getElementById('mensaje-final').textContent =
+    `¡Genial! Formaste las 5 palabras del cuento y ganaste ${puntos} puntos.`;
+
+  if (window.parent) {
+    window.parent.postMessage({
+      tipo: 'puntos',
+      juego: 'juego3',
+      puntos: puntos
+    }, '*');
+  }
+
+  tocarNota(523.25, 0.14);
+  setTimeout(() => tocarNota(659.25, 0.14), 140);
+  setTimeout(() => tocarNota(783.99, 0.14), 280);
+  setTimeout(() => tocarNota(1046.50, 0.35), 420);
+  document.getElementById('modal-victoria').classList.add('activo');
+}
+
+iniciarJuego();
+</script>
+</body>
+</html>
