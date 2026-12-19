@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#7fda18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Cuentos, Costumbres, Tradiciones y Saberes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<script>
+const paginas = [
+  { texto: 'Inicio - Bienvenida', icono: 'fa-home', hash: '#inicio', palabras: ['inicio', 'bienvenido', 'bienvenida', 'principal', 'home'] },
+  { texto: 'Piñas - Ubicación', icono: 'fa-map-marker-alt', hash: '#inicio', palabras: ['piñas', 'canton', 'ubicacion', 'el oro', 'orquidea', 'andes', 'ecuador', 'provincia'] },
+  { texto: 'Piñas - Simbología', icono: 'fa-shield-alt', hash: '#inicio', palabras: ['simbologia', 'escudo', 'bandera', 'simbolo', 'plus ultra', 'aguila'] },
+  { texto: 'Piñas - Himno', icono: 'fa-music', hash: '#inicio', palabras: ['himno', 'himno piñas', 'cancion', 'musica', 'audio'] },
+  { texto: 'Piñas - Turismo', icono: 'fa-mountain', hash: '#inicio', palabras: ['turismo', 'virgen merced', 'patagrande', 'buenaventura', 'chorro viringo', 'bateas', 'florida', 'laguna azul', 'reserva', 'balneario'] },
+  { texto: 'Piñas - Gastronomía', icono: 'fa-utensils', hash: '#inicio', palabras: ['gastronomia', 'comida', 'tigrillo', 'molloco', 'platano', 'cocina', 'platos', 'tipico'] },
+  { texto: 'Piñas - Mapa', icono: 'fa-map', hash: '#inicio', palabras: ['mapa', 'google maps', 'ubicacion geografica', 'geografia'] },
+  { texto: 'Nuestra Comunidad', icono: 'fa-school', hash: '#unidad-educativa', palabras: ['comunidad', 'colegio', 'unidad educativa', '8 de noviembre', 'bachillerato', 'institucion'] },
+  { texto: 'Colegio - Misión', icono: 'fa-bullseye', hash: '#unidad-educativa', palabras: ['mision', 'objetivo', 'meta', 'emprendedores', 'criticos'] },
+  { texto: 'Colegio - Visión', icono: 'fa-eye', hash: '#unidad-educativa', palabras: ['vision', 'futuro', 'autonomia', 'solidaridad', 'intercultural'] },
+  { texto: 'Colegio - Simbología', icono: 'fa-star', hash: '#unidad-educativa', palabras: ['simbolos colegio', 'escudo colegio', 'bandera colegio', 'faro ciencia virtud'] },
+  { texto: 'Colegio - Himno', icono: 'fa-music', hash: '#unidad-educativa', palabras: ['himno colegio', 'himno noviembre', 'gerardo arias', 'leovigildo loayza'] },
+  { texto: 'Colegio - Oferta Educativa', icono: 'fa-graduation-cap', hash: '#unidad-educativa', palabras: ['oferta educativa', 'especialidades', 'tecnico', 'ciencias', 'agropecuaria', 'metalica', 'basica', 'bachillerato tecnico'] },
+  { texto: 'Biblioteca de Cuentos', icono: 'fa-book-open', hash: '#biblioteca', palabras: ['biblioteca', 'cuentos', 'libros', 'historias', 'leyendas', 'relatos', 'tradiciones'] },
+  { texto: 'Cuento 1 - Los Gagones', icono: 'fa-book', hash: '#cuento-principal', palabras: ['gagones', 'guardianes', 'matrimonio', 'josue', 'alisson', 'san jacinto', 'gatos', 'sacramento', 'espiritus', 'iglesia', 'luna llena', 'rotula', 'casarse'] },
+  { texto: 'Cuento 1 - Video', icono: 'fa-video', hash: '#cuento-principal', palabras: ['video gagones', 'video cuento principal', 'videocuento'] },
+  { texto: 'Cuento 1 - Libro Digital', icono: 'fa-file-alt', hash: '#cuento-principal', palabras: ['libro gagones', 'calameo gagones', 'libro digital gagones'] },
+  { texto: 'Cuento 2 - Virgen del Rosario', icono: 'fa-church', hash: '#cuento1', palabras: ['virgen rosario', 'tumianuma', 'piscobamba', 'guacarrumba', 'capilla', 'fe', 'espiritu', 'hipolito', 'agosto', 'milagro', 'imagen', 'rio'] },
+  { texto: 'Cuento 2 - Video', icono: 'fa-video', hash: '#cuento1', palabras: ['video virgen', 'video rosario', 'video cuento 2'] },
+  { texto: 'Cuento 2 - Libro Digital', icono: 'fa-file-alt', hash: '#cuento1', palabras: ['libro virgen', 'libro rosario', 'calameo virgen'] },
+  { texto: 'Cuento 3 - El Caballero y las Espuelas', icono: 'fa-horse', hash: '#cuento2', palabras: ['caballero', 'espuelas', 'oro', 'feria', 'loja', 'diablo', 'salon', 'piuranas', 'hacienda', 'sirvienta', 'hundirse', 'vanidad', 'baile', 'negro'] },
+  { texto: 'Cuento 3 - Video', icono: 'fa-video', hash: '#cuento2', palabras: ['video caballero', 'video espuelas', 'video cuento 3'] },
+  { texto: 'Cuento 3 - Libro Digital', icono: 'fa-file-alt', hash: '#cuento2', palabras: ['libro caballero', 'libro espuelas', 'heyzine caballero'] },
+  { texto: 'Cuento 4 - El Camino de los Ahorcados', icono: 'fa-skull', hash: '#cuento3', palabras: ['ahorcados', 'camino', 'ana maria', 'luis felipe', 'lepra', 'hospital', 'colina', 'aislado', 'eucaliptos', 'cabuya', 'soga', 'penando', 'almas', 'luz marina', 'tunel'] },
+  { texto: 'Cuento 4 - Video', icono: 'fa-video', hash: '#cuento3', palabras: ['video ahorcados', 'video camino', 'video cuento 4'] },
+  { texto: 'Cuento 4 - Libro Digital', icono: 'fa-file-alt', hash: '#cuento3', palabras: ['libro ahorcados', 'libro camino', 'heyzine ahorcados'] },
+  { texto: 'Juegos', icono: 'fa-gamepad', hash: '#juegos', palabras: ['juegos', 'jugar', 'interactivo', 'actividad'] },
+  { texto: 'Juego 1 - Quiz Los Gagones', icono: 'fa-question-circle', hash: '#juegos', palabras: ['quiz', 'preguntas', 'quiz gagones', 'juego 1'] },
+  { texto: 'Juego 2 - Ordena la Historia', icono: 'fa-sort', hash: '#juegos', palabras: ['ordenar', 'orden', 'historia', 'juego 2', 'eventos'] },
+  { texto: 'Juego 3 - Memoria Virgen', icono: 'fa-brain', hash: '#juegos', palabras: ['memoria', 'parejas', 'juego 3', 'memoria virgen'] },
+  { texto: 'Juego 4 - El Caballero', icono: 'fa-chess-knight', hash: '#juegos', palabras: ['juego caballero', 'juego 4', 'salon'] },
+  { texto: 'Juego 5 - Camino Ahorcados', icono: 'fa-route', hash: '#juegos', palabras: ['juego ahorcados', 'juego 5', 'colina'] },
+];
+
+function buscar(valor) {
+  const contenedor = document.getElementById('resultados-busqueda');
+  if (!valor.trim()) { contenedor.style.display = 'none'; return; }
+
+  const texto = valor.toLowerCase();
+  const resultados = paginas.filter(p =>
+    p.texto.toLowerCase().includes(texto) ||
+    p.palabras.some(pal => pal.includes(texto))
+  );
+
+  if (resultados.length === 0) {
+    contenedor.innerHTML = '<div class="resultado-item"><i class="fas fa-times"></i> Sin resultados</div>';
+  } else {
+    contenedor.innerHTML = resultados.map(r => `
+      <div class="resultado-item" onclick="irA('${r.hash}')">
+        <i class="fas ${r.icono}"></i> ${r.texto}
+      </div>
+    `).join('');
+  }
+  contenedor.style.display = 'block';
+}
+
+function irA(hash) {
+  const bv = document.getElementById('pantalla-bienvenida');
+  if (bv && bv.style.display !== 'none') bv.style.display = 'none';
+  cerrarBusqueda();
+  document.getElementById('input-buscar').value = '';
+
+  if (window.location.hash === hash) {
+    window.location.hash = '';
+    setTimeout(() => { window.location.hash = hash; }, 50);
+  } else {
+    window.location.hash = hash;
+  }
+
+  if (hash === '#juegos') {
+    setTimeout(() => {
+      document.getElementById('menu-juegos').style.display = 'grid';
+      document.getElementById('zona-juego').style.display = 'none';
+    }, 100);
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function cerrarBusqueda() {
+  document.getElementById('resultados-busqueda').style.display = 'none';
+}
+</script>
+
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-anillo"></div>
+
+  <!-- Barra superior -->
+  <div class="barra-superior">
+    <div class="mensaje-izquierda">
+      Bienvenidos al apartado para Cuentos, costumbres, tradiciones y saberes para la interculturalidad en instituciones educativas.
+    </div>
+  </div>
+
+  <!-- Encabezado con logos -->
+  <header class="header-info">
+    <div class="contenedor-logos">
+
+      <div class="bloque-izquierdo-agrupado">
+        <img src="imagenes/logo unl.png" alt="Logo Universidad Nacional de Loja" class="logo-izquierdo" />
+        <div class="texto-unl">
+          Universidad<br>Nacional<br>de Loja
+        </div>
+      </div>
+
+      <div class="texto-informatica">
+        <h1>CUENTOS DE<br>NUESTRA COMUNIDAD</h1>
+        <h2>CARRERA DE PEDAGOGÍA DE LAS CIENCIAS<br>EXPERIMENTALES INFORMÁTICA</h2>
+      </div>
+
+      <div class="bloque-derecho-agrupado">
+        <div class="texto-colegio">
+          
+        </div>
+        <img src="imagenes/CALASANZ_LOJA.svg" alt="Escudo Unidad Educativa 8 de noviembre" class="logo-derecho" />
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Menú de navegación -->
+  <nav class="menu">
+    <a href="#inicio"><i class="fas fa-home"></i>Inicio</a>
+    <a href="#unidad-educativa"><i class="fas fa-school"></i>Nuestra Comunidad</a>
+    <a href="#biblioteca"><i class="fas fa-book-open"></i>Biblioteca</a>
+    <a href="#juegos"><i class="fas fa-gamepad"></i>Juegos</a>
+
+    <!-- Modo oscuro -->
+    <button id="dark-toggle" onclick="toggleDark()" data-tooltip="Cambiar modo claro/oscuro">
+      <i class="fas fa-moon"></i> <span id="dark-texto">Oscuro</span>
+    </button>
+  </nav>
+
+  <!-- Contenedor de Secciones -->
+  <div class="content-sections">
+
+    <!-- ==================== SECCIÓN INICIO ==================== -->
+    <section id="inicio" class="seccion">
+
+      <div id="contenido-inicio">
+
+        <div class="primeraparte">
+          <h1>Bienvenidos a la parroquia Cangonamá</h1>
+          <p>Ubicada en el cantón Paltas, provincia de Loja, Cangonamá es una tierra de paisajes montañosos, clima templado y profundas raíces históricas que conservan la identidad y las tradiciones de su gente.</p>
+        </div>
+
+        <div class="bloque">
+          <div class="texto">
+            <h1>Ubicación</h1>
+            <p>La parroquia Cangonamá, ubicada en el cantón Paltas, provincia de Loja, fue parroquializada el 29 de mayo de 1861 y es una de las parroquias rurales más antiguas del sector; cuenta con una población aproximada de entre 1.200 y 2.000 habitantes, mayormente rural, dedicada principalmente a la agricultura y ganadería, y se distingue por su paisaje montañoso, clima templado y por conservar fuertes tradiciones, valores comunitarios y celebraciones culturales que reflejan la identidad histórica de sus habitantes.</p>
+          </div>
+          <img src="imagenes/Paltas.png" alt="Letras de Cangonamá" class="imagen-principal" />
+        </div>
+
+        <div class="bloque">
+          <img src="imagenes/cangonama.png" alt="Escudo de la parroquia Cangonamá" class="imagen-principal" />
+          <div class="texto">
+            <h1>Escudo de la parroquia Cangonamá</h1>
+            <p>El escudo de la parroquia Cangonamá es un símbolo que representa la identidad, historia y valores de su pueblo. En sus elementos se reflejan la riqueza natural, la agricultura y ganadería como principales actividades económicas, así como el esfuerzo y trabajo de sus habitantes. Los colores y figuras del escudo simbolizan el amor por la tierra, la unidad comunitaria y el respeto por las tradiciones, destacando a Cangonamá como una parroquia con profundas raíces culturales y un fuerte sentido de pertenencia.</p>
+          </div>
+        </div>
+
+        <div class="bloque">
+          <div class="texto">
+            <h1>Turismo</h1>
+            <p>El turismo en Cangonamá está ligado a su historia y memoria cultural, destacándose la figura de Naún Briones, un personaje histórico muy conocido en la provincia de Loja. Naún Briones fue un líder popular que defendió a los campesinos y es recordado como un símbolo de rebeldía, justicia social y valentía.</p>
+            <p>En Cangonamá se encuentra una estatua en su honor, la cual se ha convertido en un atractivo turístico y cultural, visitado por estudiantes, investigadores y turistas que desean conocer más sobre su legado. Este monumento no solo embellece la parroquia, sino que también fortalece la identidad local y promueve el interés por la historia y tradiciones de Cangonamá.</p>
+          </div>
+          <img src="imagenes/naun.jpg" alt="Estatua de Naún Briones en Cangonamá" class="imagen-principal" />
+        </div>
+
+        <div class="primeraparte">
+          <h1>Mapa - Google Maps</h1>
+          <p>Aquí se encuentra el mapa de la parroquia Cangonamá, cantón Paltas, provincia de Loja, para que puedas ubicarte geográficamente y conocer el lugar donde nació la leyenda de Naún Briones.</p>
+        </div>
+
+        <div style="border-radius:15px; overflow:hidden; box-shadow:0 4px 15px rgba(0,0,0,0.2);">
+          <iframe
+            src="https://maps.google.com/maps?q=Cangonama,+Paltas,+Loja,+Ecuador&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            width="100%" height="350" style="border:0; display:block;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== SECCIÓN UNIDAD EDUCATIVA ==================== -->
+    <section id="unidad-educativa" class="seccion">
+
+      <div class="primeraparte">
+        <h1>Unidad Educativa Fiscomisional "El Calasanz"</h1>
+        <p>Fundada como Unidad Educativa Fiscomisional en el año 2000, es regentada por la Orden Religiosa de las Escuelas Pías (Padres Escolapios), institución con más de cuatro siglos de tradición educativa a nivel mundial que llegó a la ciudad de Loja en 1996 para dedicarse por entero a la educación de la niñez y la juventud.</p>
+        <p>Se ha consolidado como una institución con altos estándares de calidad educativa, certificada por ICONTEC ISO 9001. Aprender a Conocer, Convivir, Hacer y Ser son los pilares de nuestro proyecto educativo siguiendo el carisma de San José de Calasanz: <em>“amar con amor ordenado a los niños, niñas y jóvenes, de tal forma que, desde sus más tiernos años, aprendan a vivir rectamente, a construir su propia felicidad y a participar en la transformación de la sociedad”</em>.</p>
+      </div>
+
+      <div class="bloque">
+        <div class="texto">
+          <h1>Misión</h1>
+          <p>Nosotros, escolapios, religiosos y laicos, «cooperadores de la verdad», como San José de Calasanz nos sentimos enviados por Cristo y la Iglesia a evangelizar educando, desde la primera infancia, a los niños y jóvenes, especialmente pobres, mediante la integración de Fe y Cultura (Piedad y Letras), para renovar la Iglesia y transformar la sociedad según los valores del Evangelio, creando fraternidad.</p>
+          <p>Hemos recibido para ello un carisma que viene de Dios, una historia, una espiritualidad y una pedagogía propias, personas en comunión, escuelas e instituciones específicas, que nos permiten hacer presentes a Jesús Maestro y la Maternidad de su Iglesia a los pequeños.</p>
+        </div>
+        <img src="imagenes/misioncolegio.png" alt="Misión de la Unidad Educativa Fiscomisional El Calasanz" class="imagen-principal" />
+      </div>
+
+      <div class="bloque">
+        <img src="imagenes/visioncolegio.png" alt="Visión de la Unidad Educativa Fiscomisional El Calasanz" class="imagen-principal" />
+        <div class="texto">
+          <h1>Visión</h1>
+          <p>La Unidad Educativa Fiscomisional Calasanz – Loja, desde la Piedad y las Letras, logrará que los alumnos sean felices, excelentes estudiantes, seres humanos rectos e íntegros, personas que viviendo su vocación aporten al cambio social y al cuidado y preservación del mundo; pero, sobre todo, llevarán en su ser el rostro amado del más bello de los hombres: Jesucristo, nuestro Maestro, nuestro Hermano y nuestro Amigo. Ese es nuestro más alto sueño y nuestro más elevado ideal.</p>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <div class="texto">
+          <h1>Ideario Institucional</h1>
+          <p>En la Unidad Educativa Fiscomisional Calasanz – Loja:</p>
+          <ol>
+            <li>Educamos en Piedad y Letras.</li>
+            <li>Anunciamos y transformamos a la luz del Evangelio.</li>
+            <li>Formamos estudiantes justos, innovadores, solidarios y corresponsables con el medio ambiente.</li>
+            <li>Somos maestros cooperadores de la Verdad.</li>
+            <li>Utilizamos métodos sencillos y prácticos.</li>
+            <li>Promovemos un ambiente cristiano y de convivencia armónica.</li>
+            <li>Caminamos juntos hacia la excelencia.</li>
+            <li>Acompañamos para la mejora continua.</li>
+          </ol>
+        </div>
+        <img src="imagenes/breves_calasanz_prado-scaled-1.jpeg" alt="Ideario Institucional Calasanz" class="imagen-principal" />
+      </div>
+
+      <div class="bloque">
+        <img src="imagenes/calazans.png" alt="Objetivos Estratégicos y Finalidad" class="imagen-principal" />
+        <div class="texto">
+          <h1>Objetivos Estratégicos: Nuestra Finalidad</h1>
+          <p>El proceso educativo calasancio pretende fundamentalmente amar con amor ordenado a los niños y a los jóvenes, de tal forma que desde sus más tiernos años aprendan a vivir rectamente, a construir su propia felicidad y a participar en la transformación de la sociedad.</p>
+          <p>Una educación entendida de tal manera supone una verdadera preocupación por salvar integralmente la persona de cada niño y de cada joven, para que desarrollen todas las potencialidades y capacidades que Dios les dio, y para que sus vidas se asemejen a la preciosa vida de Nuestro Señor Jesucristo. Esto lo procuramos realizar mediante los cuatro pilares de la educación propuestos por la UNESCO, los cuales coinciden con los objetivos de la Educación Calasancia.</p>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <div class="texto">
+          <h1>Política Provincial de Calidad Calasancia</h1>
+          <p>La Provincia Nazaret de la Orden de las Escuelas Pías evangeliza educando desde la primera infancia, a través de sus colegios e instituciones de educación formal, integrando fe y cultura (Piedad y Letras), legado de San José de Calasanz; para ello garantizamos:</p>
+          <ul>
+            <li>La excelencia en la prestación del servicio educativo a partir de los elementos de la identidad calasancia, la atención y la satisfacción a nuestras partes interesadas.</li>
+            <li>La aplicación de herramientas de gestión en nuestros procesos, cumpliendo la normatividad legal vigente, las disposiciones institucionales y los requisitos de la norma ISO 9001:2015.</li>
+            <li>Una cultura de mejoramiento continuo en todos los procesos.</li>
+          </ul>
+        </div>
+        <img src="imagenes/elementosCalasanz-01.png" alt="Política de Calidad Calasancia" class="imagen-principal" />
+      </div>
+
+      <div class="bloque">
+        <img src="imagenes/elementosCalasanz-00.png" alt="Oferta Académica Primaria Calasanz" class="imagen-principal" />
+        <div class="texto">
+          <h1>Oferta Académica – Primaria</h1>
+          <p>La Unidad Educativa Fiscomisional Calasanz ofrece una formación integral a niños y niñas, combinando los estándares de calidad y el diseño curricular propuestos por el Ministerio de Educación con los principios y valores de la Pedagogía Calasancia.</p>
+          <p><strong>Jornada Matutina – Educación General Básica</strong> (Plan de estudios conforme al Acuerdo Nro. MINEDUC-MINEDUC-2023-00008-A):</p>
+          <ol>
+            <li><strong>Subnivel Preparatoria:</strong> 1.er grado.</li>
+            <li><strong>Básica Elemental:</strong> 2.do a 4.to grado.</li>
+            <li><strong>Básica Media:</strong> 5.to a 7.mo grado.</li>
+          </ol>
+          <p>Además, el plan de estudios contempla asignaturas especiales que complementan la formación integral: <strong>Danza y Oración</strong>, junto con <strong>Convivencias de Formación Humana</strong>.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== SECCIÓN BIBLIOTECA ==================== -->
+    <section id="biblioteca" class="seccion">
+
+      <div class="primeraparte">
+        <h1>Biblioteca de Cuentos</h1>
+        <p>Explora los cuentos y selecciona el que más sea de tu agrado</p>
+      </div>
+
+      <div class="biblioteca-layout">
+
+        <div class="columna-principal">
+          <div class="tarjeta-cuento tarjeta-principal" style="flex-direction:column; height:100%;">
+            <div class="tarjeta-info">
+              <h2>Cuento 1: de la Comunidad</h2>
+              <h2>Naún Briones</h2>
+              <p>El amigo que siempre ayuda</p>
+              <a href="#cuento-principal" class="btn-cuento">Ver cuento</a>
+            </div>
+            <video class="miniatura-cuento" controls playsinline>
+              <source src="imagenes/Videocuento0.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="cuento-1">
+          <div class="tarjeta-cuento tarjeta-principal">
+            <div class="tarjeta-info">
+              <h2>Cuento 2</h2>
+              <h2>La bruja Marcela</h2>
+              <p>En las noches de neblina, la Bruja Marcela extraviaba con su farol a los viajeros codiciosos para enseñar a respetar la naturaleza.</p>
+              <a href="#cuento1" class="btn-cuento">Ver cuento</a>
+            </div>
+            <video class="miniatura-cuento" controls playsinline>
+              <source src="imagenes/Video1.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="cuento-2">
+          <div class="tarjeta-cuento tarjeta-principal">
+            <div class="tarjeta-info">
+              <h2>Cuento 3</h2>
+              <h2>Lago Encantado de Punzara</h2>
+              <p>En Punzara, María desobedeció el Viernes Santo al ir a lavar ropa a una vertiente, que de pronto se convirtió en una laguna profunda donde desapareció.</p>
+              <a href="#cuento2" class="btn-cuento">Ver cuento</a>
+            </div>
+            <video class="miniatura-cuento" controls playsinline>
+              <source src="imagenes/Video2.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="cuento-3">
+          <div class="tarjeta-cuento tarjeta-principal">
+            <div class="tarjeta-info">
+              <h2>Cuento 4</h2>
+              <h2>La Loca Maria</h2>
+              <p>Por las calles tradicionales de Loja caminaba la Loca María con sus atados al hombro, recordando a todos el valor del respeto y la empatía hacia los demás.</p>
+              <a href="#cuento3" class="btn-cuento">Ver cuento</a>
+            </div>
+            <video class="miniatura-cuento" controls playsinline>
+              <source src="imagenes/Video3.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== CUENTO PRINCIPAL ==================== -->
+    <section id="cuento-principal" class="seccion">
+
+      <a href="#biblioteca" class="btn-volver"><i class="fas fa-arrow-left"></i> Volver a Biblioteca</a>
+
+      <div class="primeraparte">
+        <h1>Cuento 1: Naún Briones</h1>
+        <p>El amigo que siempre ayuda</p>
+      </div>
+
+      <div class="bloque">
+        <div class="texto">
+          <h1>Video Leyenda</h1>
+          <p>Nacido en Cangonamá, en las montañas de Loja, Naún Briones creció viendo las injusticias que sufrían las familias campesinas a principios del siglo XX. Lejos de quedarse de brazos cruzados, decidió enfrentar los abusos de los hacendados y recorrer los caminos del sur del Ecuador defendiendo a los más humildes.</p>
+          <p>Por repartir alimentos, ropa y apoyo entre quienes más lo necesitaban, el pueblo lo bautizó como «el amigo que siempre ayuda» y lo convirtió en una leyenda. Su historia de valentía y solidaridad sigue viva en los relatos, las coplas y la memoria de toda la gente lojana.</p>
+        </div>
+        <video class="imagen-principal" controls playsinline>
+          <source src="imagenes/Videocuento0.mp4" type="video/mp4">
+          Tu navegador no soporta la etiqueta de video.
+        </video>
+      </div>
+
+      <div class="bloque">
+        <div class="imagen-principal">
+          <iframe src="https://heyzine.com/flip-book/3f7fbccb06.html" class="calameo-visor" allowfullscreen></iframe>
+        </div>
+        <div class="texto">
+          <h1>Libro Digital</h1>
+          <p>Si prefieres disfrutar la historia a tu ritmo, aquí encontrarás el acceso al libro digital con el texto completo.</p>
+          <p>Invitamos a docentes, estudiantes y a cualquier persona a explorar este libro como punto de partida para reflexiones, diálogos y proyectos que celebren la identidad y diversidad cultural de nuestra ciudad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CUENTO 2 ==================== -->
+    <section id="cuento1" class="seccion">
+
+      <a href="#biblioteca" class="btn-volver"><i class="fas fa-arrow-left"></i> Volver a Biblioteca</a>
+
+      <div class="primeraparte">
+        <h1>Cuento 2: La bruja Marcela</h1>
+        <p>La organización de la leyenda se dividirá en varios apartados fundamentales para la mejor comprensión de la misma:</p>
+      </div>
+
+      <div class="bloque">
+        <div class="texto">
+          <h1>Bruja Marcela</h1>
+          <p>En los senderos neblinosos de la sierra ecuatoriana, la Bruja Marcela aparecía por las noches con su farol para perder en el monte a los viajeros codiciosos.</p>
+
+<p>Desde entonces, su leyenda recorre los pueblos recordando que la naturaleza tiene quien la proteja y enseñando a caminar siempre con respeto y humildad.</p>
+        </div>
+        <video class="imagen-principal" controls playsinline>
+          <source src="imagenes/Video1.mp4" type="video/mp4">
+          Tu navegador no soporta la etiqueta de video.
+        </video>
+      </div>
+
+      <div class="bloque">
+        <div class="imagen-principal">
+          <iframe src="https://heyzine.com/flip-book/c9ea797ac8.html" class="calameo-visor" allowfullscreen></iframe>
+        </div>
+        <div class="texto">
+          <h1>Libro Digital</h1>
+          <p>Si prefieres disfrutar la historia a tu ritmo, aquí encontrarás el acceso al libro digital con el texto completo.</p>
+          <p>Invitamos a docentes, estudiantes y a cualquier persona a explorar este libro como punto de partida para reflexiones, diálogos y proyectos que celebren la identidad y diversidad cultural.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== CUENTO 3 ==================== -->
+    <section id="cuento2" class="seccion">
+
+      <a href="#biblioteca" class="btn-volver"><i class="fas fa-arrow-left"></i> Volver a Biblioteca</a>
+
+      <div class="primeraparte">
+        <h1>Cuento 3: EL lago encantado De Punzara</h1>
+<p>En el tradicional barrio de Punzara, al sur de Loja, una niña llamada María desobedeció la antigua costumbre de guardar recogimiento en Viernes Santo y acudió a lavar ropa a la vertiente del sector. En medio de aquella fecha sagrada, una repentina tormenta transformó el pequeño manantial en una laguna profunda y silenciosa donde la joven desapareció.</p>
+
+<p>Desde entonces, el lugar es recordado con respeto como la Laguna Encantada de Punzara, un rincón lleno de misterio y tranquilidad custodiado por la naturaleza. Su historia sigue viva en la tradición oral lojana como una enseñanza sobre la importancia de honrar las costumbres y respetar los tiempos sagrados.</p>      </div>
+
+      <div class="bloque">
+        <div class="texto">
+          <h1>Video Leyenda</h1>
+          <p>Déjate atrapar por el misterio de la noche colonial a través de un formato audiovisual envolvente. Este video cuento combina una atmósfera de suspenso, música de época y elementos visuales sombríos para revivir el andar de aquel vanidoso jinete. Además, incorpora una versión accesible para personas con discapacidad visual.</p>
+        </div>
+        <video class="imagen-principal" controls playsinline>
+          <source src="imagenes/Video2.mp4" type="video/mp4">
+          Tu navegador no soporta la etiqueta de video.
+        </video>
+      </div>
+
+      <div class="bloque">
+        <div class="imagen-principal">
+          <iframe src="https://heyzine.com/flip-book/c0281fc9c2.html" class="calameo-visor" allowfullscreen></iframe>
+        </div>
+        <div class="texto">
+          <h1>Libro Digital</h1>
+          <p>Si prefieres disfrutar la historia a tu ritmo, aquí encontrarás el acceso al libro digital con el texto completo.</p>
+          <p>Invitamos a docentes, estudiantes y a cualquier persona a explorar este libro como punto de partida para reflexiones, diálogos y proyectos que celebren la identidad y diversidad cultural.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== CUENTO 4 ==================== -->
+    <section id="cuento3" class="seccion">
+
+      <a href="#biblioteca" class="btn-volver"><i class="fas fa-arrow-left"></i> Volver a Biblioteca</a>
+
+      <div class="primeraparte">
+        <h1>Cuento 4: La Loca Maria</h1>
+        <p>La organización de la leyenda se dividirá en varios apartados fundamentales para la mejor comprensión de la misma:</p>
+      </div>
+
+      <div class="bloque">
+        <div class="texto">
+          <h1>Video Leyenda</h1>
+          <p>En las antiguas calles de Loja, la Loca María recorría los barrios cargando sus inseparables atados y conversando consigo misma, convirtiéndose en un personaje inolvidable de la ciudad.</p>
+          <p>Aunque muchos curiosos la observaban a su paso, su historia quedó en la memoria lojana como un símbolo de nostalgia y una enseñanza sobre el respeto y la solidaridad hacia cada persona.</p>        </div>
+        <video class="imagen-principal" controls playsinline>
+          <source src="imagenes/Video3.mp4" type="video/mp4">
+          Tu navegador no soporta la etiqueta de video.
+        </video>
+      </div>
+
+      <div class="bloque">
+        <div class="imagen-principal">
+          <iframe src="https://online.fliphtml5.com/idqqc/jtvn/" class="calameo-visor" allowfullscreen></iframe>
+        </div>
+        <div class="texto">
+          <h1>Libro Digital</h1>
+          <p>Si prefieres disfrutar la historia a tu ritmo, aquí encontrarás el acceso al libro digital con el texto completo.</p>
+          <p>Invitamos a docentes, estudiantes y a cualquier persona a explorar este libro como punto de partida para reflexiones, diálogos y proyectos que celebren la identidad y diversidad cultural.</p>
+        </div>
+      </div>
+
+    </section>
+
+
+  </div><!-- fin content-sections -->
+
+  <!-- ==================== SECCIÓN JUEGOS ==================== -->
+  <section id="juegos" class="seccion">
+
+    <div class="primeraparte">
+    
+      <h1>Juegos</h1>
+      <p>Pon a prueba tu conocimiento sobre los cuentos de nuestra comunidad</p>
+    </div>
+
+    <div id="menu-juegos" class="contenedor-cuentos">
+
+      <div class="tarjeta-cuento tarjeta-principal">
+        <img src="imagenes/Gemini_Generated_Image_88jdrs88jdrs88jd.jpg" alt="Quiz Los Gagones" class="miniatura-cuento">
+        <div class="tarjeta-info">
+          <h2>🤠 ¡Aventura con Naún Briones!</h2>
+            <p>Toca dos cartas para encontrar las parejas iguales y ayuda al valiente jinete de Cangonamá a reunir todos sus tesoros.</p>           <button class="btn-cuento" onclick="abrirJuego('juego1')">Jugar ›</button>
+        </div>
+      </div>
+
+      <div class="tarjeta-cuento tarjeta-principal">
+        <img src="imagenes/Gemini_Generated_Image_88jdrs88jdrs88jd.jpg" alt="Ordena la Historia" class="miniatura-cuento">
+        <div class="tarjeta-info">
+          <h2>🏞️ ¡El Lago Encantado de Punzará! 💧</h2>
+          <p>Encuentra las parejas escondidas de la vertiente y descubre los elementos mágicos de la laguna de Punzará.</p>          <button class="btn-cuento" onclick="abrirJuego('juego2')">Jugar ›</button>
+        </div>
+      </div>
+
+      <div class="tarjeta-cuento tarjeta-principal">
+        <img src="imagenes/Gemini_Generated_Image_88jdrs88jdrs88jd.jpg" alt="Virgen de la Memoria" class="miniatura-cuento">
+        <div class="tarjeta-info">
+          <h2>🌸 ¡El Paseo de la Loca María!</h2>
+          <p>Voltea las cartas para formar todas las parejas y acompaña a María a reunir sus flores, faroles y recuerdos del camino.</p>          <button class="btn-cuento" onclick="abrirJuego('juego3')">Jugar ›</button>
+        </div>
+      </div>
+
+      <div class="tarjeta-cuento tarjeta-principal">
+        <img src="imagenes/Gemini_Generated_Image_88jdrs88jdrs88jd.jpg" alt="El Caballero" class="miniatura-cuento">
+        <div class="tarjeta-info">
+          <h2>🌿 ¡El Jardín de la Bruja Marcela! 🌼</h2>
+          <p>Toca dos cartas para unir las parejas de plantas medicinales y ayuda a Marcela a cuidar su jardín en La Troncal.</p>          <button class="btn-cuento" onclick="abrirJuego('juego4')">Jugar ›</button>
+        </div>
+      </div>
+
+     
+
+    </div>
+  <div id="panel-puntos">
+  <div class="puntos-total" id="puntos-display">0</div>
+  <div class="puntos-label">puntos acumulados en los 5 juegos</div>
+  <ul class="ranking-lista" id="ranking-lista"></ul>
+</div>
+    <div id="zona-juego" style="display:none;">
+      <button class="btn-volver" onclick="cerrarJuego()">
+        <i class="fas fa-arrow-left"></i> Volver a Juegos
+      </button>
+    <iframe id="frame-juego" src="" style="width:100%; height:100vh; border:none; border-radius:15px; margin-top:15px;"></iframe>
+    </div>
+
+  </section>
+
+
+<!-- Botón compartir flotante -->
+<button id="btn-compartir" onclick="abrirCompartir()" data-tooltip="Compartir esta página" aria-label="Compartir">
+  <i class="fas fa-share-alt"></i>
+</button>
+
+<!-- Modal compartir -->
+<div id="modal-compartir" role="dialog" aria-modal="true" aria-label="Compartir página">
+  <div class="compartir-box">
+    <h3>Compartir esta página</h3>
+    <div class="redes-btns">
+      <button class="red-btn btn-wa" onclick="compartirEn('whatsapp')">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </button>
+      <button class="red-btn btn-fb" onclick="compartirEn('facebook')">
+        <i class="fab fa-facebook"></i> Facebook
+      </button>
+      <button class="red-btn btn-tw" onclick="compartirEn('twitter')">
+        <i class="fab fa-twitter"></i> Twitter/X
+      </button>
+      <button class="red-btn btn-cp" onclick="compartirEn('copiar')">
+        <i class="fas fa-link"></i> Copiar enlace
+      </button>
+    </div>
+    <button class="cerrar-modal" onclick="cerrarCompartir()">Cerrar</button>
+  </div>
+</div>
+
+  <!-- ==================== FOOTER ==================== -->
+<footer style="background-color:#7fda18; border-radius:20px; color:#000; padding:15px; font-family:Arial,sans-serif; margin-top:10px; text-align:center;">
+<div style="display:inline-flex; justify-content:center; align-items:center; gap:15px; flex-wrap:wrap;">
+      <img src="imagenes/Imagen1 UNL.png" alt="Universidad Nacional de Loja" style="width:130px; height:auto;">
+    <div style="font-size:clamp(11px,2.5vw,14px); line-height:1.8; text-align:center;">
+      <strong>Ciudad Universitaria Guillermo Falconí</strong><br>
+      Loja - Ecuador<br>
+      ☎️ <strong>07 2593550</strong> (Opción 1 - Presencial)<br>
+      ☎️ <strong>07 2593550</strong> (Opción 2 - Distancia)<br>
+      📧 <strong>comunicacion@unl.edu.ec</strong><br>
+      📍 <a href="https://www.openstreetmap.org/?mlat=-4.03364&mlon=-79.20311#map=17/-4.03364/-79.20311"
+        rel="noopener noreferrer" target="_blank" style="color:#1e90ff;">
+        <strong>Ver ubicación en el mapa</strong>
+      </a>
+    </div>
+  </div>
+  <div style="text-align:center; font-size:12px; margin-top:15px; color:#000;">
+    © 2025 Universidad Nacional de Loja. Todos los derechos reservados.
+  </div>
+</footer>
+
+  <!-- Reproductor flotante -->
+  <div id="reproductor-flotante" style="display:none;">
+    <video id="video-flotante" style="width:120px; border-radius:8px;" controls playsinline></video>
+    <div style="display:flex; flex-direction:column; gap:5px;">
+      <span id="titulo-flotante">▶ Cuento Principal</span>
+      <button onclick="cerrarFlotante()">✖ Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Botón volver arriba -->
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" id="btn-arriba">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    
+    // --- Reproductor flotante ---
+    const flotante = document.getElementById('reproductor-flotante');
+    const videoFlotante = document.getElementById('video-flotante');
+    let videoActivo = null;
+    let flotanteActivo = false;
+    let saliendo = false;
+
+    document.addEventListener('play', function(e) {
+      if (e.target.tagName === 'VIDEO' && e.target !== videoFlotante) {
+        videoActivo = e.target;
+      }
+    }, true);
+
+    document.addEventListener('pause', function(e) {
+      if (e.target.tagName === 'VIDEO' && e.target !== videoFlotante && !saliendo) {
+        flotanteActivo = false;
+        flotante.style.display = 'none';
+        videoFlotante.pause();
+      }
+    }, true);
+
+    window.addEventListener('hashchange', () => {
+      if (videoActivo && !videoActivo.paused) {
+        saliendo = true;
+        videoFlotante.src = videoActivo.currentSrc;
+        videoFlotante.currentTime = videoActivo.currentTime;
+        videoActivo.pause();
+        videoFlotante.play();
+        flotante.style.display = 'flex';
+        flotanteActivo = true;
+        setTimeout(() => { saliendo = false; }, 300);
+      } else if (flotanteActivo) {
+        flotante.style.display = 'flex';
+      }
+    });
+
+    function cerrarFlotante() {
+      videoFlotante.pause();
+      videoFlotante.src = '';
+      if (videoActivo) {
+        videoActivo.pause();
+        videoActivo.currentTime = 0;
+      }
+      videoActivo = null;
+      flotanteActivo = false;
+      flotante.style.display = 'none';
+    }
+  </script>
+
+  <script>
+    // --- Juegos ---
+    function abrirJuego(juego) {
+      const rutas = {
+        'juego1': 'juego1-gagones-quiz.html',
+        'juego2': 'juego2-gagones-ordenar.html',
+        'juego3': 'juego3-virgen-memoria.html',
+        'juego4': 'juego4-caballero-salon.html',
+        'juego5': 'juego5-camino-ahorcados.html'
+      };
+      document.getElementById('menu-juegos').style.display = 'none';
+      document.getElementById('zona-juego').style.display = 'block';
+      document.getElementById('frame-juego').src = rutas[juego];
+      document.querySelector('#juegos .primeraparte').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cerrarJuego() {
+      document.getElementById('zona-juego').style.display = 'none';
+      document.getElementById('menu-juegos').style.display = 'grid';
+      document.getElementById('frame-juego').src = '';
+      document.querySelector('#juegos .primeraparte').style.display = 'block';
+    }
+</script>
+
+<script>
+function verInicio() {
+  const bv = document.getElementById('pantalla-bienvenida');
+  bv.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  bv.style.opacity = '0';
+  bv.style.transform = 'scale(0.97)';
+  setTimeout(() => {
+    bv.style.display = 'none';
+    document.getElementById('contenido-inicio').style.display = 'block';
+  }, 600);
+}
+
+const enlaceInicio = document.querySelector('a[href="#inicio"]');
+if (enlaceInicio) {
+  enlaceInicio.addEventListener('click', function() {
+    setTimeout(() => {
+      const bv = document.getElementById('pantalla-bienvenida');
+      const ci = document.getElementById('contenido-inicio');
+      if (bv && bv.style.display !== 'none') {
+        bv.style.display = 'none';
+      }
+      if (ci) ci.style.display = 'block';
+    }, 100);
+  });
+}
+
+// Partículas
+(function() {
+  const canvas = document.getElementById('canvas-particulas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particulas = [];
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    W = canvas.width = rect.width;
+    H = canvas.height = rect.height;
+  }
+
+  function crearParticula() {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 2.5 + 0.5,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: -Math.random() * 0.6 - 0.2,
+      alpha: Math.random() * 0.6 + 0.2,
+      color: Math.random() < 0.6 ? '#7fda18' : '#ffffff'
+    };
+  }
+
+  function init() {
+    resize();
+    particulas = Array.from({ length: 80 }, crearParticula);
+  }
+
+  function loop() {
+    if (!document.getElementById('pantalla-bienvenida') ||
+        document.getElementById('pantalla-bienvenida').style.display === 'none') return;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of particulas) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+      p.x += p.vx;
+      p.y += p.vy;
+      p.alpha -= 0.003;
+      if (p.y < 0 || p.alpha <= 0) Object.assign(p, crearParticula(), { y: H });
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', resize);
+  init();
+  loop();
+})();
+</script>
+
+<!-- Cursor personalizado -->
+<div id="cursor"></div>
+<div id="cursor-anillo"></div>
+
+<!-- Barra de progreso de scroll -->
+<div id="scroll-progress"></div>
+
+<script>
+  // Cursor personalizado
+  const cur = document.getElementById('cursor');
+  const anillo = document.getElementById('cursor-anillo');
+
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      anillo.style.left = e.clientX + 'px';
+      anillo.style.top = e.clientY + 'px';
+    }, 80);
+  });
+
+  document.querySelectorAll('a, button, .tarjeta-cuento, .bv-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cur.classList.add('agrandado');
+      anillo.classList.add('agrandado');
+    });
+    el.addEventListener('mouseleave', () => {
+      cur.classList.remove('agrandado');
+      anillo.classList.remove('agrandado');
+    });
+  });
+
+  // Barra de progreso scroll
+  const barra = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const total = document.body.scrollHeight - window.innerHeight;
+    const pct = total > 0 ? (window.scrollY / total) * 100 : 0;
+    barra.style.width = pct + '%';
+  });
+
+  // Partículas al hacer clic
+  document.addEventListener('click', e => {
+    for (let i = 0; i < 8; i++) {
+      const p = document.createElement('div');
+      p.style.cssText = `
+        position:fixed; left:${e.clientX}px; top:${e.clientY}px;
+        width:6px; height:6px; border-radius:50%;
+        background:${Math.random()<0.5?'#7fda18':'#dd1919'};
+        pointer-events:none; z-index:99999;
+        transform:translate(-50%,-50%);
+        transition: all 0.6s ease;
+      `;
+      document.body.appendChild(p);
+      const ang = (i / 8) * Math.PI * 2;
+      const dist = 40 + Math.random() * 40;
+      setTimeout(() => {
+        p.style.left = (e.clientX + Math.cos(ang) * dist) + 'px';
+        p.style.top = (e.clientY + Math.sin(ang) * dist) + 'px';
+        p.style.opacity = '0';
+        p.style.width = '3px';
+        p.style.height = '3px';
+      }, 10);
+      setTimeout(() => p.remove(), 700);
+    }
+  });
+
+  // Animación de entrada para elementos visibles (Intersection Observer)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.bloque, .primeraparte, .tarjeta-cuento').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+<script>
+/* =====================================================================
+   MODO OSCURO
+   ===================================================================== */
+function toggleDark() {
+  const dark = document.body.classList.toggle('dark-mode');
+  localStorage.setItem('darkMode', dark);
+  document.getElementById('dark-texto').textContent = dark ? 'Claro' : 'Oscuro';
+  document.querySelector('#dark-toggle i').className = dark ? 'fas fa-sun' : 'fas fa-moon';
+}
+if (localStorage.getItem('darkMode') === 'true') {
+  document.body.classList.add('dark-mode');
+  document.getElementById('dark-texto').textContent = 'Claro';
+  document.querySelector('#dark-toggle i').className = 'fas fa-sun';
+}
+
+/* =====================================================================
+   COMPARTIR
+   ===================================================================== */
+function abrirCompartir() {
+  document.getElementById('modal-compartir').classList.add('abierto');
+}
+function cerrarCompartir() {
+  document.getElementById('modal-compartir').classList.remove('abierto');
+}
+document.getElementById('modal-compartir').addEventListener('click', function(e) {
+  if (e.target === this) cerrarCompartir();
+});
+function compartirEn(red) {
+  const url = encodeURIComponent(window.location.href);
+  const texto = encodeURIComponent('🌿 Cuentos, costumbres y tradiciones — ¡Aprende y juega con nuestras historias!');
+  const redes = {
+    whatsapp: `https://wa.me/?text=${texto}%20${url}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+    twitter: `https://twitter.com/intent/tweet?text=${texto}&url=${url}`
+  };
+  if (red === 'copiar') {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      alert('¡Enlace copiado al portapapeles!');
+    });
+    return;
+  }
+  window.open(redes[red], '_blank', 'noopener');
+}
+
+/* =====================================================================
+   SISTEMA DE PUNTOS / RANKING (4 CUENTOS NUEVOS)
+   ===================================================================== */
+const juegoNombres = [
+  'Aventura con Naún Briones',
+  'El Paseo de la Loca María',
+  'El Lago Encantado de Punzará',
+  'El Jardín de la Bruja Marcela'
+];
+
+function cargarPuntos() {
+  const datos = JSON.parse(localStorage.getItem('puntos_juegos') || '{}');
+  const lista = juegoNombres.map((n, i) => ({
+    nombre: n,
+    pts: datos[`juego${i + 1}`] || 0
+  })).sort((a, b) => b.pts - a.pts);
+
+  const total = lista.reduce((s, j) => s + j.pts, 0);
+  document.getElementById('puntos-display').textContent = total;
+
+  const medallas = ['🥇', '🥈', '🥉', '4️⃣'];
+  const maxPts = Math.max(...lista.map(j => j.pts), 1);
+
+  document.getElementById('ranking-lista').innerHTML = lista.map((j, i) => `
+    <li>
+      <span class="medalla">${medallas[i]}</span>
+      <span>${j.nombre}</span>
+      <div class="barra-juego">
+        <div class="barra-juego-fill" style="width:${(j.pts / maxPts) * 100}%"></div>
+      </div>
+      <span class="rk-puntos">${j.pts} pts</span>
+    </li>
+  `).join('');
+}
+cargarPuntos();
+
+// Escuchar mensajes de puntos desde los iframes de juego
+window.addEventListener('message', function(e) {
+  if (e.data && e.data.tipo === 'puntos') {
+    const datos = JSON.parse(localStorage.getItem('puntos_juegos') || '{}');
+    datos[e.data.juego] = Math.max(datos[e.data.juego] || 0, e.data.puntos);
+    localStorage.setItem('puntos_juegos', JSON.stringify(datos));
+    cargarPuntos();
+  }
+});
+</script>
+</body>
+</html>
